@@ -2,23 +2,22 @@
 const http = require("http");
 
 const frames = [
-`
- /\_/\\\\
+String.raw`
+ /\_/\
 ( o.o )
  > ^ <
 
  MITTENS
 `,
-`
- /\_/\\\\
+String.raw`
+ /\_/\
 ( >:3 )
  > ^ <
 
- MITTENS 😈
+ MITTENS
 `,
-
-
- /\_/\\\\
+String.raw`
+ /\_/\
 ( >:3 )
  > ^ <
 
@@ -54,3 +53,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(process.env.PORT || 3000);
+
+
