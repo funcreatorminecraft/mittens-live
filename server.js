@@ -11,22 +11,26 @@ const frames = [
 `,
 `
  /\_/\\\\
-( >.< )
+( >:3 )
  > ^ <
 
  MITTENS 😈
 `,
 `
-01001000 01000001
-01000011 01001011
+01001000 01000001 01000011 01001011
 
  /\_/\\\\
 ( >:3 )
  > ^ <
 
-====================
-     CHECKMATE
-====================
+  ██████╗██╗  ██╗███████╗ ██████╗██╗  ██╗
+ ██╔════╝██║  ██║██╔════╝██╔════╝██║ ██╔╝
+ ██║     ███████║█████╗  ██║     █████╔╝
+ ██║     ██╔══██║██╔══╝  ██║     ██╔═██╗
+ ╚██████╗██║  ██║███████╗╚██████╗██║  ██╗
+  ╚═════╝╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝  ╚═╝
+
+             CHECKMATE
 `
 ];
 
@@ -37,17 +41,15 @@ const server = http.createServer((req, res) => {
   }
 
   res.writeHead(200, {
-    "Content-Type": "text/plain; charset=utf-8",
-    "Cache-Control": "no-cache"
+    "Content-Type": "text/plain; charset=utf-8"
   });
 
   let i = 0;
+
   const timer = setInterval(() => {
     res.write("\x1b[2J\x1b[H" + frames[i]);
-    i++;
-
-    if (i >= frames.length) i = 0;
-  }, 1000);
+    if (i < frames.length - 1) i++;
+  }, 2500);
 
   res.on("close", () => clearInterval(timer));
 });
